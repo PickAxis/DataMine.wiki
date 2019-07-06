@@ -17,6 +17,7 @@ events:
   worlds: true
 commands:
   lag: true
+debug: false
 ```
 
 The `tags`, `environment`, and `instance` properties are all for different tags that will be added to the metrics.  `tags` are a list of whatever you'd want to add to every metric collected on that server, `environment` allows for separation between test/staging/production environments, and `instance` should be unique for each server in a multi-server network.  In our case, there's additional code that auto-populates the instance tag from another plugin--coding in something similar might be preferable if you're running a large network, particularly if it can auto-scale.
@@ -30,3 +31,5 @@ The `tags`, `environment`, and `instance` properties are all for different tags 
 The `events` section will generate DataDog events for server startups and world loading and unloading if their respective options are enabled.
 
 `commands.lag` registers a `/lag` command if enabled, which logs a data point whenever a player uses the command.  This may be useful for troubleshooting server performance issues when viewed alongside other metrics.
+
+`debug` enables output of additional debugging and performance information.
